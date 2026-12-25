@@ -1,0 +1,54 @@
+name: NeedyRelicHunt
+version: '${version}'
+main: me.ifyouneedme.relichunt.RelicHuntPlugin
+api-version: '26.3'
+description: Needy RelicHunt - ancient relic discovery and collection
+authors: [ifyouneedme_]
+
+commands:
+  relichunt:
+    description: Needy RelicHunt main command
+    aliases: [rh]
+    usage: /relichunt help
+
+permissions:
+  relichunt.use:
+    description: Use /relichunt
+    default: true
+  relichunt.collection:
+    default: true
+  relichunt.discover:
+    default: true
+  relichunt.claim:
+    default: true
+  relichunt.stats:
+    default: true
+  relichunt.stats.others:
+    default: op
+  relichunt.ability.use:
+    description: Activate relic abilities
+    default: true
+  relichunt.admin:
+    description: Every administrative action
+    default: op
+    children:
+      relichunt.admin.give: true
+      relichunt.admin.create: true
+      relichunt.admin.delete: true
+      relichunt.admin.editor: true
+      relichunt.admin.reload: true
+      relichunt.admin.manage: true
+      relichunt.stats.others: true
+  relichunt.admin.give:
+    default: op
+  relichunt.admin.create:
+    default: op
+  relichunt.admin.delete:
+    default: op
+  relichunt.admin.editor:
+    default: op
+  relichunt.admin.reload:
+    default: op
+  relichunt.admin.manage:
+    description: /relichunt admin (remove, reset, containers, locations, statistics)
+    default: op

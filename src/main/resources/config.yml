@@ -1,0 +1,41 @@
+# Needy RelicHunt - general settings. Licensed to ifyouneedme_.
+# Storage changes require a server restart; everything else applies on /relichunt reload.
+storage:
+  type: sqlite          # sqlite | mysql
+  table-prefix: rh_
+  sqlite:
+    file: relics.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: relichunt
+    username: relichunt
+    password: ""
+    use-ssl: false
+
+announcements:
+  enabled: true
+  # Only announce the first time a player discovers a given relic.
+  first-discovery-only: true
+
+effects:
+  # Hard cap applied to every particle burst.
+  max-particles: 60
+  # Minimum seconds between the "you are holding a relic" effects.
+  held-effect-cooldown-seconds: 5
+
+security:
+  # Forged or unknown relic items are always inert. Set true to also delete them.
+  # Leave false if you might restore or swap databases.
+  remove-invalid-items: false
+
+balance:
+  max-effect-amplifier: 1      # 0 = level I, 1 = level II
+  max-duration-seconds: 300
+  min-cooldown-seconds: 5
+  max-dash-strength: 1.8
+  max-ember-radius: 8
+
+# Whether /relichunt give also records the relic as discovered.
+give-counts-as-discovery: false
+leaderboard-size: 10

@@ -1,0 +1,37 @@
+# Add any categories you like. "weight" is relative: a rarity's probability is its
+# weight divided by the total weight of the rarities that have an eligible relic.
+# "order" ranks rarity (higher = rarer).
+rarities:
+  common:
+    name: "<white>Common"
+    weight: 50
+    order: 1
+    announce: false
+  uncommon:
+    name: "<green>Uncommon"
+    weight: 27
+    order: 2
+    announce: false
+  rare:
+    name: "<blue>Rare"
+    weight: 14
+    order: 3
+    announce: false
+  epic:
+    name: "<dark_purple>Epic"
+    weight: 6
+    order: 4
+    announce: true
+    sound: {key: "minecraft:ui.toast.challenge_complete", volume: 0.6, pitch: 1.2}
+  legendary:
+    name: "<gold>Legendary"
+    weight: 2.4
+    order: 5
+    announce: true
+    sound: {key: "minecraft:ui.toast.challenge_complete", volume: 0.8, pitch: 1.0}
+  mythical:
+    name: "<light_purple>Mythical"
+    weight: 0.6
+    order: 6
+    announce: true
+    sound: {key: "minecraft:entity.ender_dragon.growl", volume: 0.5, pitch: 1.4}

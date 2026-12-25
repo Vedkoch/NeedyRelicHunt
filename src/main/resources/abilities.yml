@@ -1,0 +1,80 @@
+# Ability types:
+#   potion - applies "effects" to the user
+#   dash   - pushes the user forward (settings.strength, settings.vertical), then applies effects
+#   ember  - briefly ignites hostile mobs nearby (settings.radius, settings.fire-seconds), then applies effects
+#   shadow - applies effects (e.g. invisibility); ends early on attack if settings.break-on-attack
+# Conditions (all optional): sneaking, in-water, on-ground, underground, min-health, worlds
+# Values above the limits in config.yml "balance" are clamped.
+abilities:
+  tidal_breath:
+    name: "<aqua>Tidal Breath"
+    description: "Breathe underwater for a while."
+    type: potion
+    cooldown-seconds: 180
+    duration-seconds: 60
+    conditions: {in-water: true}
+    effects:
+      - {type: "minecraft:water_breathing", amplifier: 0}
+    particles: {type: BUBBLE_POP, count: 25, radius: 0.6}
+    sound: {key: "minecraft:block.conduit.activate", volume: 0.7, pitch: 1.2}
+
+  gale_step:
+    name: "<white>Gale Step"
+    description: "A short forward burst followed by swiftness."
+    type: dash
+    cooldown-seconds: 45
+    duration-seconds: 8
+    settings: {strength: 1.1, vertical: 0.35}
+    effects:
+      - {type: "minecraft:speed", amplifier: 0}
+      - {type: "minecraft:slow_falling", amplifier: 0}
+    particles: {type: CLOUD, count: 20, radius: 0.5}
+    sound: {key: "minecraft:entity.breeze.jump", volume: 0.8, pitch: 1.0}
+
+  stone_ward:
+    name: "<yellow>Stone Ward"
+    description: "Light damage resistance for a short time."
+    type: potion
+    cooldown-seconds: 150
+    duration-seconds: 12
+    effects:
+      - {type: "minecraft:resistance", amplifier: 0}
+      - {type: "minecraft:absorption", amplifier: 0}
+    particles: {type: ENCHANT, count: 40, radius: 0.8}
+    sound: {key: "minecraft:item.armor.equip_netherite", volume: 1.0, pitch: 0.8}
+
+  pathfinder:
+    name: "<green>Pathfinder"
+    description: "See in the dark and travel a little faster."
+    type: potion
+    cooldown-seconds: 240
+    duration-seconds: 90
+    effects:
+      - {type: "minecraft:night_vision", amplifier: 0}
+      - {type: "minecraft:speed", amplifier: 0}
+    particles: {type: HAPPY_VILLAGER, count: 15, radius: 0.8}
+    sound: {key: "minecraft:item.spyglass.use", volume: 1.0, pitch: 1.0}
+
+  ember_pulse:
+    name: "<red>Ember Pulse"
+    description: "Scorch nearby monsters and resist fire."
+    type: ember
+    cooldown-seconds: 90
+    duration-seconds: 15
+    settings: {radius: 5, fire-seconds: 4}
+    effects:
+      - {type: "minecraft:fire_resistance", amplifier: 0}
+    particles: {type: FLAME, count: 35, radius: 1.5}
+    sound: {key: "minecraft:item.firecharge.use", volume: 0.8, pitch: 0.9}
+
+  veil:
+    name: "<dark_gray>Veil"
+    description: "Fade from sight. Attacking breaks the veil."
+    type: shadow
+    cooldown-seconds: 180
+    duration-seconds: 15
+    settings: {break-on-attack: true}
+    effects:
+      - {type: "minecraft:invisibility", amplifier: 0}
+    particles: {type: SMOKE, count: 30, radius: 0.6}
+    sound: {key: "minecraft:entity.illusioner.mirror_move", volume: 0.8, pitch: 0.8}

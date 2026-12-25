@@ -1,0 +1,55 @@
+# Global world restriction for every discovery method.
+worlds:
+  mode: blacklist       # blacklist | whitelist
+  list: []
+
+# Chance per roll (0.0 - 1.0). A roll that succeeds then picks a rarity by weight.
+sources:
+  exploration: {enabled: true, chance: 0.004}
+  structure:   {enabled: true, chance: 0.03}
+  cave:        {enabled: true, chance: 0.008}
+  treasure:
+    enabled: true
+    chance: 0.25
+    # A roll happens when one of these chests generates its loot for a player.
+    loot-tables: ["minecraft:chests/buried_treasure"]
+
+# Rolls happen while players move; nothing is polled and no chunks are force-loaded.
+movement:
+  interval-seconds: 20  # minimum time between rolls per player
+  min-distance: 48      # and minimum distance from the previous roll (anti-AFK)
+  game-modes: [SURVIVAL, ADVENTURE]
+  ignore-flying: true   # flight and elytra gliding
+
+# /relichunt discover
+search:
+  enabled: true
+  cooldown-seconds: 600
+  chance-multiplier: 2.0
+
+# Cuboid areas. relics: [] means every relic whose sources include ZONE.
+# Manage with /relichunt admin location addzone, or edit here and reload.
+# Example:
+# zones:
+#   sunken_court:
+#     world: world
+#     min: [100, 40, 100]
+#     max: [140, 70, 140]
+#     chance: 0.2
+#     interval-seconds: 30
+#     relics: [tidecaller_pearl]
+#     once-per-player: true
+zones: {}
+
+# Exact coordinates awarding one relic. mode: per-player | global (only the first finder).
+# Example:
+# points:
+#   old_well:
+#     world: world
+#     x: 250
+#     y: 64
+#     z: -90
+#     radius: 2
+#     relic: cartographers_lens
+#     mode: per-player
+points: {}

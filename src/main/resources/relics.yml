@@ -1,0 +1,118 @@
+# Every relic is defined here; add as many as you like (ids: a-z, 0-9, _ and -).
+#
+# discovery.sources: EXPLORATION, STRUCTURE, TREASURE, CAVE, ZONE
+#                    (/relichunt discover rolls whichever of these match where you stand).
+#                    Points and admin containers name a relic directly.
+# discovery filters (empty = no restriction): worlds, biomes, structures, min-y, max-y,
+#                    time (ANY | DAY | NIGHT), permission, requires (relic ids found first)
+# max-per-player / max-global: 0 = unlimited. Counts issued relics that were not revoked.
+# trade: allow-drop, allow-storage, bound (only the finder may use or pick up), keep-on-death
+relics:
+  tidecaller_pearl:
+    name: "<aqua>Tidecaller Pearl"
+    lore:
+      - "<gray>It still smells of the deep."
+    material: HEART_OF_THE_SEA
+    custom-model-data: 7001
+    rarity: uncommon
+    ability: tidal_breath
+    max-per-player: 1
+    max-global: 0
+    visual:
+      glow: true
+      particles: {type: BUBBLE_POP, count: 8, radius: 0.4}
+    discovery:
+      sources: [EXPLORATION, TREASURE, ZONE]
+      biomes: ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:beach", "minecraft:river"]
+
+  zephyr_feather:
+    name: "<white>Zephyr Feather"
+    lore: ["<gray>It never quite touches your palm."]
+    material: FEATHER
+    custom-model-data: 7002
+    rarity: common
+    ability: gale_step
+    max-per-player: 1
+    visual:
+      glow: true
+      particles: {type: CLOUD, count: 6, radius: 0.3}
+    discovery:
+      sources: [EXPLORATION, ZONE]
+      worlds: [world]
+      min-y: 70
+
+  wardens_keystone:
+    name: "<yellow>Keystone of the Warden"
+    lore: ["<gray>A gate once rested on it."]
+    material: CHISELED_STONE_BRICKS
+    custom-model-data: 7003
+    rarity: rare
+    ability: stone_ward
+    max-per-player: 1
+    visual: {glow: true}
+    discovery:
+      sources: [STRUCTURE, ZONE]
+      structures: ["minecraft:stronghold", "minecraft:ancient_city", "minecraft:trial_chambers"]
+
+  cartographers_lens:
+    name: "<green>Cartographer's Lens"
+    lore: ["<gray>Maps look unfinished through it."]
+    material: SPYGLASS
+    custom-model-data: 7004
+    rarity: common
+    ability: pathfinder
+    max-per-player: 1
+    visual: {glow: true}
+    discovery:
+      sources: [EXPLORATION, STRUCTURE, CAVE, TREASURE, ZONE]
+
+  cinder_heart:
+    name: "<red>Cinder Heart"
+    lore: ["<gray>Warm, and faintly beating."]
+    material: MAGMA_CREAM
+    custom-model-data: 7005
+    rarity: epic
+    ability: ember_pulse
+    max-per-player: 1
+    visual:
+      glow: true
+      particles: {type: FLAME, count: 6, radius: 0.3}
+    discovery:
+      sources: [EXPLORATION, STRUCTURE, CAVE]
+      worlds: [world_nether]
+
+  umbral_shard:
+    name: "<dark_gray>Umbral Shard"
+    lore: ["<gray>Light bends away from its edges."]
+    material: ECHO_SHARD
+    custom-model-data: 7006
+    rarity: legendary
+    ability: veil
+    max-per-player: 1
+    max-global: 25
+    trade: {allow-drop: false, allow-storage: false, bound: true, keep-on-death: true}
+    visual:
+      glow: true
+      particles: {type: SMOKE, count: 10, radius: 0.4}
+    discovery:
+      sources: [CAVE, STRUCTURE]
+      max-y: 0
+
+  first_star:
+    name: "<gradient:#ff8bd1:#8be9ff>The First Star</gradient>"
+    lore:
+      - "<gray>Older than the world it fell on."
+    material: NETHER_STAR
+    custom-model-data: 7007
+    rarity: mythical
+    ability: stone_ward
+    max-per-player: 1
+    max-global: 1
+    trade: {allow-drop: false, allow-storage: false, bound: true, keep-on-death: true}
+    visual:
+      glow: true
+      particles: {type: END_ROD, count: 20, radius: 0.6}
+    discovery:
+      sources: [EXPLORATION, STRUCTURE, CAVE]
+      time: NIGHT
+      requires: [cartographers_lens, wardens_keystone]
